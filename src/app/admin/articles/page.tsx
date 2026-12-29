@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import type { Article } from "@/types/database";
 
 const FILTERS = [
@@ -123,7 +124,9 @@ export default function AdminArticlesPage() {
       )}
 
       {loading ? (
-        <p className="py-12 text-center text-sm text-gray-500">Loading...</p>
+        <div className="mt-6">
+          <TableSkeleton rows={6} />
+        </div>
       ) : articles.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-500">
           No articles found. Create your first article to get started.

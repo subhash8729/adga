@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2, Plus, Trash2 } from "lucide-react";
 import { FileUploadButton } from "@/components/admin/FileUploadButton";
 import { COURSE_ICON_OPTIONS, CourseIcon } from "@/components/courses/CourseIcon";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import { slugify } from "@/lib/utils";
 import type { Course, CourseBatch, CourseCategory } from "@/types/database";
 
@@ -906,7 +907,7 @@ export default function AdminCoursesPage() {
       <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
         <h2 className="mb-4 text-lg font-bold text-gray-900">All Courses</h2>
         {loading ? (
-          <p className="text-sm text-gray-500">Loading course CMS...</p>
+          <TableSkeleton rows={5} />
         ) : (
           <div className="responsive-table-wrapper rounded-xl border border-gray-200">
             <table className="w-full min-w-[700px] text-left text-sm">

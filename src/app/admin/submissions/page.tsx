@@ -6,6 +6,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { AccessibleDialog } from "@/components/ui/AccessibleDialog";
 import { csvEscape, formatDateTime } from "@/lib/utils";
+import { TableSkeleton } from "@/components/ui/Skeleton";
 import type { FormSubmission } from "@/types/database";
 
 const FORM_TYPES = [
@@ -230,7 +231,9 @@ export default function AdminSubmissionsPage() {
 
       {/* Table matching screenshot columns */}
       {loading ? (
-        <p className="py-12 text-center text-sm text-gray-500">Loading leads...</p>
+        <div className="mt-6">
+          <TableSkeleton rows={7} />
+        </div>
       ) : items.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-500">
           No submissions match the selected filters.
