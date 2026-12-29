@@ -360,9 +360,9 @@ create trigger trg_newsletter_updated_at
 create table if not exists public.site_settings (
   id integer primary key default 1 check (id = 1),
   site_name text not null default 'Amit Dharaniya Global Academy',
-  logo_url text default '/assets/logo.jpg',
-  mobile_logo_url text default '/assets/logo.jpg',
-  favicon_url text default '/assets/logo.jpg',
+  logo_url text default '/assets/logo.png',
+  mobile_logo_url text default '/assets/logo.png',
+  favicon_url text default '/assets/logo.png',
   contact_email text not null default 'ceo@amitdharaniya.com',
   secondary_email text default 'admin@amitdharaniya.com',
   contact_phone text not null default '+91-9119755757',
