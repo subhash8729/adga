@@ -5,10 +5,9 @@ export async function GET() {
   const ctx = await getAdminContext();
   if ("error" in ctx) return ctx.error;
 
-  const [articles, courses, newsflash, submissions, resources, referrals, coupons] =
+  const [articles, newsflash, submissions, resources, referrals, coupons] =
     await Promise.all([
       ctx.db.from("articles").select("id", { count: "exact", head: true }),
-      ctx.db.from("courses").select("id", { count: "exact", head: true }),
       ctx.db.from("newsflash").select("id", { count: "exact", head: true }),
       ctx.db.from("form_submissions").select("id", { count: "exact", head: true }),
       ctx.db.from("resources").select("id", { count: "exact", head: true }),
@@ -18,7 +17,6 @@ export async function GET() {
 
   const firstError =
     articles.error ||
-    courses.error ||
     newsflash.error ||
     submissions.error ||
     resources.error ||
@@ -33,7 +31,6 @@ export async function GET() {
   return NextResponse.json({
     counts: {
       articles: articles.count ?? 0,
-      courses: courses.count ?? 0,
       newsflash: newsflash.count ?? 0,
       submissions: submissions.count ?? 0,
       resources: resources.count ?? 0,

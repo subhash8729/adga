@@ -6,7 +6,7 @@ import {
 } from "@/services/public-data";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
 
 export const metadata = buildPageMetadata({
   title: "ACCA Course Programs, Fees & Duration | Online, Hybrid, Classroom",
@@ -28,10 +28,8 @@ export default async function CoursesPage() {
           <h1 className="text-3xl font-extrabold text-gray-900 md:text-5xl">
             Our <span className="text-orange-500">Courses</span>
           </h1>
-          <p className="mt-4 text-base text-gray-700 md:text-lg">
-            Explore our wide range of professional courses designed to enhance
-            your skills and boost your career. Learn from experienced
-            instructors with practical, hands-on training.
+          <p className="mt-3 text-base text-gray-600 md:text-lg">
+            Compare programs, fees, and syllabuses at a glance.
           </p>
         </div>
       </section>

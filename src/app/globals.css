@@ -51,7 +51,43 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Native <dialog> modal scroll containment (modern-web-guidance) */
+/* Native <dialog> modal scroll containment & top-layer animation (modern-web-guidance) */
+dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+dialog[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog[open] {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -59,8 +95,31 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(2px);
+  background-color: rgba(15, 23, 42, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    background-color: rgba(15, 23, 42, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
 }
 
 /* Smooth continuous newsflash marquee at constant px/s speed */
@@ -214,7 +273,44 @@ dialog::backdrop {
   z-index: 1;
 }
 
-/* Course catalog filter row & subgrid-aligned cards (modern-web-guidance) */
+/* Course catalog filter row, subgrid-aligned cards & crisp motion (modern-web-guidance) */
+@keyframes adga-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes adga-panel-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes adga-price-pop {
+  0% {
+    opacity: 0.65;
+    transform: translateY(4px) scale(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @layer components {
   .course-filter-row {
     display: flex;
@@ -243,13 +339,37 @@ dialog::backdrop {
   }
 
   .course-showcase-card {
-    grid-row: span 4;
+    grid-row: span 5;
     display: grid;
-    /* Same-cascade fallback for browsers without subgrid support */
-    grid-template-rows: auto auto 1fr auto;
+    /* Row 1: Icon | Row 2: Title | Row 3: Description | Row 4: Price | Row 5: Button */
+    grid-template-rows: auto auto 1fr auto auto;
     grid-template-rows: subgrid;
     row-gap: 0.875rem;
     justify-items: center;
     align-content: start;
+  }
+
+  .price-pop {
+    will-change: transform, opacity;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .course-card-enter {
+      animation: adga-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 55ms);
+    }
+
+    .panel-enter {
+      animation: adga-panel-swap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .price-pop {
+      animation: adga-price-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .chip-enter {
+      animation: adga-fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 28ms);
+    }
   }
 }

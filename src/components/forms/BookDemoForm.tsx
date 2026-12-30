@@ -5,6 +5,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 
 interface BookDemoFormProps {
   defaultCourse?: string;
+  defaultMessage?: string;
+  metadata?: Record<string, unknown>;
   source?: string;
   formType?: "Book Demo" | "Course Enquiry" | "Consultation";
   submitLabel?: string;
@@ -13,6 +15,8 @@ interface BookDemoFormProps {
 
 export function BookDemoForm({
   defaultCourse = "ACCA",
+  defaultMessage = "",
+  metadata,
   source = "book_demo_form",
   formType = "Book Demo",
   submitLabel = "Book Free Demo",
@@ -22,7 +26,7 @@ export function BookDemoForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState(defaultCourse);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(defaultMessage);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -43,6 +47,7 @@ export function BookDemoForm({
           phone,
           course,
           message: message || undefined,
+          ...(metadata ? { metadata } : {}),
         }),
       });
       const data = await res.json();

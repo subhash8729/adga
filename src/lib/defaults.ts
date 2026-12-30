@@ -7,6 +7,8 @@ import type {
   SiteSettings,
 } from "@/types/database";
 
+const STATIC_TIMESTAMP = "2026-12-30T00:00:00.000Z";
+
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 1,
   site_name: "Amit Dharaniya Global Academy",
@@ -44,8 +46,8 @@ export const DEFAULT_NEWSFLASH: NewsflashItem[] = [
     is_active: true,
     start_date: null,
     expiry_date: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
   },
   {
     id: "nf-2",
@@ -57,8 +59,8 @@ export const DEFAULT_NEWSFLASH: NewsflashItem[] = [
     is_active: true,
     start_date: null,
     expiry_date: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
   },
   {
     id: "nf-3",
@@ -71,8 +73,8 @@ export const DEFAULT_NEWSFLASH: NewsflashItem[] = [
     is_active: true,
     start_date: null,
     expiry_date: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
   },
 ];
 
@@ -85,8 +87,8 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     image_url: null,
     display_order: 1,
     is_active: true,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
   },
   {
     id: "cat-ca",
@@ -96,8 +98,8 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     image_url: null,
     display_order: 2,
     is_active: true,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
   },
 ];
 
@@ -131,7 +133,7 @@ export const DEFAULT_COURSES: Course[] = [
     batch_start_text: "New ACCA Batch commenced in Dehradun from 20th October 2026",
     study_cycle: "First 4 exams: 4 months • Other exams: 6 months",
     knowledge_cycle: "Mon–Fri Morning Classes",
-    fee_summary: "Enquire for Fee Structure & Scholarship Options",
+    fee_summary: "₹1,00,000 – ₹3,50,000 (Knowledge / Skills / Bundle — Offline & Online)",
     benefits: [
       "Complete ACCA within 3 years with fixed morning schedule",
       "Residential & day boarding facility available at Dehradun",
@@ -177,8 +179,8 @@ export const DEFAULT_COURSES: Course[] = [
     popup_title: null,
     popup_subtitle: null,
     popup_cta_text: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
     category: DEFAULT_COURSE_CATEGORIES[0],
   },
   {
@@ -210,7 +212,7 @@ export const DEFAULT_COURSES: Course[] = [
     batch_start_text: "Admissions open for GEMS online (Global) Evening Batch November 2026!",
     study_cycle: "IST 5:00 PM – 7:00 PM (Mon–Fri)",
     knowledge_cycle: "4 months (first 4 exams) • 6 months (other exams)",
-    fee_summary: "Enquire for Fee Structure & Scholarship Options",
+    fee_summary: "₹75,000 – ₹2,50,000 (Knowledge / Skills / Bundle — Live Online & Live Recorded)",
     benefits: [
       "Ideal balance with school & college timings",
       "Live interactive global classroom",
@@ -255,8 +257,8 @@ export const DEFAULT_COURSES: Course[] = [
     popup_title: null,
     popup_subtitle: null,
     popup_cta_text: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
     category: DEFAULT_COURSE_CATEGORIES[0],
   },
   {
@@ -288,7 +290,7 @@ export const DEFAULT_COURSES: Course[] = [
     batch_start_text: "Admissions open for ACCA Batch for Chandigarh - 18th November 2026",
     study_cycle: "Mon–Fri Morning • 3 Months / Paper",
     knowledge_cycle: "Access until cleared",
-    fee_summary: "Enquire for Fee Structure & Scholarship Options",
+    fee_summary: "₹75,000 – ₹2,50,000 (Knowledge / Skills / Bundle — Offline & Online)",
     benefits: [
       "Access until completion with one-time fee",
       "Day boarding facility at Chandigarh campus",
@@ -332,8 +334,8 @@ export const DEFAULT_COURSES: Course[] = [
     popup_title: null,
     popup_subtitle: null,
     popup_cta_text: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
     category: DEFAULT_COURSE_CATEGORIES[0],
   },
   {
@@ -366,7 +368,7 @@ export const DEFAULT_COURSES: Course[] = [
     batch_start_text: "Batch starting from December 2026",
     study_cycle: "March / June / September / Dec cycles",
     knowledge_cycle: "Live Recorded + Interactive",
-    fee_summary: "Enquire for Paper-Wise & Bundle Fees",
+    fee_summary: "₹8,000 – ₹65,000 (Paper-Wise & Discounted Level Bundles)",
     benefits: [
       "Targeted paper-wise enrollment",
       "Flexible weekday & weekend batches",
@@ -403,8 +405,8 @@ export const DEFAULT_COURSES: Course[] = [
     popup_title: null,
     popup_subtitle: null,
     popup_cta_text: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
     category: DEFAULT_COURSE_CATEGORIES[0],
   },
   {
@@ -466,8 +468,8 @@ export const DEFAULT_COURSES: Course[] = [
     popup_title: null,
     popup_subtitle: null,
     popup_cta_text: null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    created_at: STATIC_TIMESTAMP,
+    updated_at: STATIC_TIMESTAMP,
     category: DEFAULT_COURSE_CATEGORIES[1],
   },
 ];
@@ -506,8 +508,8 @@ export const DEFAULT_ARTICLES: Article[] = [
       image_url: null,
       display_order: 1,
       is_active: true,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
+      created_at: STATIC_TIMESTAMP,
+      updated_at: STATIC_TIMESTAMP,
     },
     tags: ["ACCA", "CA", "Career"],
   },

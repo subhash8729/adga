@@ -4,6 +4,7 @@ import {
   BookOpen,
   Gem,
   GraduationCap,
+  Landmark,
   Medal,
   Sparkles,
   Star,
@@ -16,6 +17,7 @@ export const COURSE_ICON_OPTIONS = [
   { value: "gem", label: "Diamond / Gem (Gems)", defaultColor: "#eab308" },
   { value: "trophy", label: "Trophy (Champion)", defaultColor: "#c2410c" },
   { value: "star", label: "Star (Explorer / Foundation)", defaultColor: "#eab308" },
+  { value: "landmark", label: "Pillars / Landmark (CA)", defaultColor: "#c2410c" },
   { value: "award", label: "Award Ribbon", defaultColor: "#c2410c" },
   { value: "graduation-cap", label: "Graduation Cap", defaultColor: "#c2410c" },
   { value: "book-open", label: "Book Open", defaultColor: "#a16207" },
@@ -24,12 +26,13 @@ export const COURSE_ICON_OPTIONS = [
 ] as const;
 
 export function inferCourseIcon(slug?: string | null, iconName?: string | null): string {
-  if (iconName) return iconName;
+  if (iconName && iconName !== "star") return iconName;
   const s = (slug || "").toLowerCase();
   if (s.includes("elite")) return "medal";
   if (s.includes("gem")) return "gem";
   if (s.includes("champion")) return "trophy";
-  return "star";
+  if (s.includes("ca-foundation")) return "landmark";
+  return iconName || "star";
 }
 
 export function inferCourseIconColor(icon: string, badgeColor?: string | null): string {
@@ -96,6 +99,8 @@ export function CourseIcon({
       return <Sparkles {...commonProps} fill="rgba(245,184,0,0.2)" />;
     case "target":
       return <Target {...commonProps} />;
+    case "landmark":
+      return <Landmark {...commonProps} fill="rgba(194,65,12,0.10)" />;
     case "star":
     default:
       return <Star {...commonProps} fill="#f5b800" />;

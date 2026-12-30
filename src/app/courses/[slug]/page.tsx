@@ -9,12 +9,20 @@ import {
   Clock,
   GraduationCap,
   HelpCircle,
+  IndianRupee,
   Monitor,
+  Quote,
   ShieldCheck,
 } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { CourseEnquiryButton } from "@/components/forms/CourseEnquiryButton";
-import { getCourseBySlug } from "@/services/public-data";
+import { ProgramOptionsSelector } from "@/components/courses/ProgramOptionsSelector";
+import { CourseIcon } from "@/components/courses/CourseIcon";
+import { getCourseBySlug, getPublishedCourses } from "@/services/public-data";
+import {
+  getCoursePricingConfig,
+  getPriceRangeLabel,
+} from "@/lib/course-pricing";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -23,7 +31,13 @@ import {
 } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const courses = await getPublishedCourses();
+  return courses.map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -55,6 +69,12 @@ export default async function CourseDetailPage({
   if (!result) notFound();
 
   const { course, batches } = result;
+  const pricingConfig = getCoursePricingConfig(course.slug);
+  const priceRangeLabel = getPriceRangeLabel(course.slug);
+  const displayFaqs =
+    pricingConfig && pricingConfig.faqs.length > 0
+      ? pricingConfig.faqs
+      : course.faqs ?? [];
 
   const courseJsonLd = {
     "@context": "https://schema.org",
@@ -99,12 +119,27 @@ export default async function CourseDetailPage({
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             <div>
-              <span
-                className="inline-block rounded-full px-3.5 py-1 text-xs font-bold text-white"
-                style={{ backgroundColor: course.badge_color || "#c2410c" }}
-              >
-                {course.course_type}
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <CourseIcon
+                  logoUrl={course.logo_url}
+                  iconName={pricingConfig?.iconKey ?? course.icon_name}
+                  slug={course.slug}
+                  color={course.badge_color}
+                  alt={`${course.name} icon`}
+                  size={34}
+                />
+                <span
+                  className="inline-block rounded-full px-3.5 py-1 text-xs font-bold text-white"
+                  style={{ backgroundColor: course.badge_color || "#c2410c" }}
+                >
+                  {course.course_type}
+                </span>
+                {pricingConfig && (
+                  <span className="inline-block rounded-full border border-[#efe3be] bg-[#fdf9ea] px-3 py-1 text-xs font-semibold text-[#9a3412]">
+                    {pricingConfig.badge}
+                  </span>
+                )}
+              </div>
               <h1 className="mt-4 text-3xl font-extrabold text-gray-900 md:text-4xl">
                 {course.name}
               </h1>
@@ -144,6 +179,22 @@ export default async function CourseDetailPage({
                     </div>
                   </div>
                 )}
+                {priceRangeLabel && (
+                  <a
+                    href="#program-options"
+                    className="flex items-start gap-2.5 rounded-xl bg-[#fdf9ea] p-3.5 shadow-sm ring-1 ring-[#efe3be] transition hover:ring-orange-300 sm:col-span-2"
+                  >
+                    <IndianRupee className="mt-0.5 h-5 w-5 shrink-0 text-[#9a3412]" />
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase text-[#9a3412]">
+                        Fees
+                      </p>
+                      <p className="text-sm font-bold tabular-nums text-gray-900">
+                        {priceRangeLabel}
+                      </p>
+                    </div>
+                  </a>
+                )}
                 {course.batch_start_text && (
                   <div className="flex items-start gap-2.5 rounded-xl bg-white p-3.5 shadow-sm ring-1 ring-gray-100 sm:col-span-2">
                     <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
@@ -160,10 +211,19 @@ export default async function CourseDetailPage({
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <CourseEnquiryButton
-                  courseName={course.name}
-                  label={course.enquiry_button_text || "Enquire Now"}
-                />
+                {pricingConfig ? (
+                  <a
+                    href="#program-options"
+                    className="inline-flex items-center justify-center rounded-lg bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow transition hover:bg-orange-600"
+                  >
+                    Select Options &amp; Fees
+                  </a>
+                ) : (
+                  <CourseEnquiryButton
+                    courseName={course.name}
+                    label={course.enquiry_button_text || "Enquire Now"}
+                  />
+                )}
                 <Link
                   href="/consultation"
                   className="inline-flex items-center justify-center rounded-lg border border-orange-300 bg-white px-6 py-3 text-sm font-semibold text-orange-500 transition hover:bg-orange-50"
@@ -171,11 +231,12 @@ export default async function CourseDetailPage({
                   Book Free Demo
                 </Link>
               </div>
-              {course.fee_summary && (
-                <p className="mt-3 text-xs font-medium text-gray-500">
-                  {course.fee_summary}
-                </p>
-              )}
+              {course.fee_summary &&
+                !course.fee_summary.toLowerCase().includes("enquire for fee") && (
+                  <p className="mt-3 text-xs font-medium text-gray-500">
+                    {course.fee_summary}
+                  </p>
+                )}
             </div>
 
             <div className="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-orange-100">
@@ -207,6 +268,18 @@ export default async function CourseDetailPage({
             {course.study_cycle && (
               <p className="mt-4 text-sm text-gray-600">
                 <strong>Study Cycle:</strong> {course.study_cycle}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Interactive Select Your Program Options & Pricing Card */}
+        {pricingConfig && (
+          <div id="program-options" className="scroll-mt-28">
+            <ProgramOptionsSelector config={pricingConfig} />
+            {pricingConfig.comparisonNote && (
+              <p className="mt-3 text-center text-xs font-medium text-gray-500">
+                {pricingConfig.comparisonNote}
               </p>
             )}
           </div>
@@ -320,8 +393,8 @@ export default async function CourseDetailPage({
           </div>
         )}
 
-        {/* Complete Syllabus */}
-        {course.syllabus.length > 0 && (
+        {/* Complete Syllabus (fallback when no pricing config is attached) */}
+        {!pricingConfig && course.syllabus.length > 0 && (
           <div className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
             <h2 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
               <GraduationCap className="h-6 w-6 text-orange-500" />
@@ -368,14 +441,14 @@ export default async function CourseDetailPage({
         )}
 
         {/* FAQs */}
-        {course.faqs && course.faqs.length > 0 && (
+        {displayFaqs.length > 0 && (
           <div>
             <h2 className="mb-5 flex items-center gap-2 text-2xl font-bold text-gray-900">
               <HelpCircle className="h-6 w-6 text-orange-500" />
               Frequently Asked Questions
             </h2>
             <div className="space-y-3">
-              {course.faqs.map((faq, idx) => (
+              {displayFaqs.map((faq, idx) => (
                 <details
                   key={idx}
                   className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
@@ -387,6 +460,30 @@ export default async function CourseDetailPage({
                     {faq.answer}
                   </p>
                 </details>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Student Testimonials */}
+        {pricingConfig && pricingConfig.testimonials.length > 0 && (
+          <div className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
+            <h2 className="mb-5 flex items-center gap-2 text-2xl font-bold text-orange-500">
+              <Quote className="h-6 w-6" aria-hidden="true" />
+              What Students Say
+            </h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {pricingConfig.testimonials.map((t) => (
+                <blockquote
+                  key={t.name}
+                  className="rounded-xl border-l-4 border-orange-500 bg-gray-50 p-5"
+                >
+                  <p className="italic text-gray-800">&ldquo;{t.quote}&rdquo;</p>
+                  <footer className="mt-3 text-sm font-semibold text-gray-700">
+                    — {t.name}{" "}
+                    <span className="font-normal text-gray-500">• {t.role}</span>
+                  </footer>
+                </blockquote>
               ))}
             </div>
           </div>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  BookOpen,
   FilePlus2,
   FileText,
   FolderOpen,
@@ -27,7 +26,6 @@ const SIDEBAR_ITEMS = [
   { href: "/admin/articles/create", label: "Create Article", Icon: FilePlus2 },
   { href: "/admin/referrals", label: "Create Referral", Icon: UserPlus },
   { href: "/admin/articles", label: "Get All Articles", Icon: FileText },
-  { href: "/admin/courses", label: "Course CMS", Icon: BookOpen },
   { href: "/admin/newsflash", label: "Newsflash CMS", Icon: Megaphone },
   { href: "/admin/submissions", label: "Form Submissions", Icon: Inbox },
   { href: "/admin/categories", label: "Categories", Icon: Tags },

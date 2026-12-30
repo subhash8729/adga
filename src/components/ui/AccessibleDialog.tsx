@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
 
 interface AccessibleDialogProps {
@@ -19,6 +19,7 @@ export function AccessibleDialog({
   maxWidthClass = "max-w-2xl",
 }: AccessibleDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -87,11 +88,11 @@ export function AccessibleDialog({
     <dialog
       ref={dialogRef}
       {...({ closedby: "any" } as Record<string, string>)}
-      aria-labelledby="adga-dialog-title"
+      aria-labelledby={titleId}
       className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} rounded-2xl bg-white p-0 text-left text-gray-900 shadow-2xl open:flex open:flex-col max-h-[90vh]`}
     >
       <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-        <h1 id="adga-dialog-title" className="text-lg font-bold text-gray-900">
+        <h1 id={titleId} className="text-lg font-bold text-gray-900">
           {title}
         </h1>
         <button

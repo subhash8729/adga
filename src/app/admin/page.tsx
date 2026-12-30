@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
   FilePlus2,
   FileText,
   FolderOpen,
@@ -17,7 +16,6 @@ import {
 
 interface OverviewCounts {
   articles: number;
-  courses: number;
   newsflash: number;
   submissions: number;
   resources: number;
@@ -41,7 +39,6 @@ export default function AdminDashboardPage() {
 
   const cards = [
     { label: "Total Articles", value: counts?.articles, href: "/admin/articles", Icon: FileText, color: "text-blue-600 bg-blue-50" },
-    { label: "Courses", value: counts?.courses, href: "/admin/courses", Icon: BookOpen, color: "text-orange-500 bg-orange-50" },
     { label: "Form Leads", value: counts?.submissions, href: "/admin/submissions", Icon: Inbox, color: "text-emerald-600 bg-emerald-50" },
     { label: "Newsflash Items", value: counts?.newsflash, href: "/admin/newsflash", Icon: Megaphone, color: "text-amber-600 bg-amber-50" },
     { label: "Resources", value: counts?.resources, href: "/admin/resources", Icon: FolderOpen, color: "text-indigo-600 bg-indigo-50" },
@@ -67,8 +64,9 @@ export default function AdminDashboardPage() {
           Welcome to ADGA Admin Dashboard
         </h1>
         <p className="mt-1 text-sm text-gray-600">
-          Manage articles, courses, batches, newsflash announcements, resources,
-          referrals, coupons, form submissions, and site settings.
+          Manage articles, newsflash announcements, resources, referrals,
+          coupons, form submissions, and site settings. Courses are served
+          statically for fast load times.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
@@ -78,13 +76,6 @@ export default function AdminDashboardPage() {
           >
             <FilePlus2 className="h-4 w-4" />
             Create Article
-          </Link>
-          <Link
-            href="/admin/courses"
-            className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600"
-          >
-            <BookOpen className="h-4 w-4" />
-            Manage Courses
           </Link>
           <Link
             href="/admin/submissions"
