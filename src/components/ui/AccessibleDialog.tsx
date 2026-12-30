@@ -89,22 +89,22 @@ export function AccessibleDialog({
       ref={dialogRef}
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby={titleId}
-      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} rounded-2xl bg-white p-0 text-left text-gray-900 shadow-2xl open:flex open:flex-col max-h-[90vh]`}
+      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} max-h-[85vh] rounded-2xl bg-white p-0 text-left text-gray-900 shadow-xl open:flex open:flex-col`}
     >
-      <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-        <h1 id={titleId} className="text-lg font-bold text-gray-900">
+      <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3.5">
+        <h1 id={titleId} className="truncate text-base font-bold text-gray-900">
           {title}
         </h1>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="rounded-lg p-1.5 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+          className="shrink-0 rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-800"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
-      <div className="overflow-y-auto px-6 py-5">{children}</div>
+      <div className="overflow-y-auto px-5 py-4">{children}</div>
     </dialog>
   );
 }
